@@ -1,0 +1,18 @@
+services:
+  nanogpt-websearch-proxy:
+    build:
+      context: .
+      network: host
+    container_name: nanogpt-websearch-proxy
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      # Required: your Nano-GPT API key
+      NANOGPT_API_KEY: ${NANOGPT_API_KEY}
+      # Optional overrides (defaults shown)
+      NANOGPT_API_URL: https://nano-gpt.com/api/web
+      NANOGPT_PROVIDER: linkup
+      NANOGPT_DEPTH: standard
+      NANOGPT_OUTPUT_TYPE: searchResults
+      NANOGPT_TIMEOUT: "30"
+      PORT: "8787"
